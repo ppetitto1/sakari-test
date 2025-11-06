@@ -1,0 +1,298 @@
+{
+  "info": {
+    "_postman_id": "sakari-test-api",
+    "name": "Sakari Test API",
+    "description": "Postman collection for testing the Sakari Test API - A Fastify + MongoDB server for managing books and favorites",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            },
+            "description": "Check if the server is running and healthy"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Search Books",
+      "item": [
+        {
+          "name": "Search Books - Basic",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?query=hobbit",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "hobbit",
+                  "description": "Search query string"
+                }
+              ]
+            },
+            "description": "Search for books using OpenLibrary API"
+          },
+          "response": []
+        },
+        {
+          "name": "Search Books - With Pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?query=tolkien&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "tolkien",
+                  "description": "Search query string"
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (default: 1)"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Results per page (default: 10, max: 100)"
+                }
+              ]
+            },
+            "description": "Search for books with pagination parameters"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Work Details",
+      "item": [
+        {
+          "name": "Get Work Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/works/OL82563W",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "works", "OL82563W"],
+              "variable": [
+                {
+                  "key": "workId",
+                  "value": "OL82563W",
+                  "description": "OpenLibrary work ID"
+                }
+              ]
+            },
+            "description": "Get detailed information about a specific work from OpenLibrary"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Create Book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workId\": \"OL82563W\",\n  \"title\": \"The Hobbit\",\n  \"authors\": [\"J. R. R. Tolkien\"],\n  \"firstPublishYear\": 1937,\n  \"description\": \"A hobbit goes on an adventure\",\n  \"subjects\": [\"Fantasy\", \"Adventure\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/books",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books"]
+            },
+            "description": "Create or update a book (upsert by workId). Required fields: workId, title, authors"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books"]
+            },
+            "description": "Get paginated list of all books"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Books - With Pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (default: 1)"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Results per page (default: 10, max: 100)"
+                }
+              ]
+            },
+            "description": "Get paginated list of books with custom page and limit"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Book by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books/{{bookId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books", "{{bookId}}"]
+            },
+            "description": "Get a specific book by its MongoDB ID"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Favorites",
+      "item": [
+        {
+          "name": "Add Favorite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"This is a great book!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/books/{{bookId}}/favorites",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books", "{{bookId}}", "favorites"]
+            },
+            "description": "Add a book to favorites. The note field is optional."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Favorite - Without Note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/books/{{bookId}}/favorites",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books", "{{bookId}}", "favorites"]
+            },
+            "description": "Add a book to favorites without a note"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Favorites",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/favorites",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "favorites"]
+            },
+            "description": "Get paginated list of all favorites with book summaries"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Favorites - With Pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/favorites?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "favorites"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (default: 1)"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Results per page (default: 10, max: 100)"
+                }
+              ]
+            },
+            "description": "Get paginated list of favorites with custom page and limit"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "bookId",
+      "value": "",
+      "type": "string",
+      "description": "MongoDB ObjectId of a book. Set this after creating a book."
+    }
+  ]
+}

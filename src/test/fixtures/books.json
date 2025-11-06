@@ -1,0 +1,18 @@
+[
+  {
+    "workId": "OL82563W",
+    "title": "The Hobbit",
+    "authors": ["J. R. R. Tolkien"],
+    "firstPublishYear": 1937,
+    "description": "Bilbo Baggins, a respectable, well-to-do hobbit, lives comfortably in his hobbit-hole until the day the wandering wizard Gandalf chooses him to take part in an adventure.",
+    "subjects": ["Fantasy fiction", "Hobbits (Fictitious characters)"]
+  },
+  {
+    "workId": "OL263319W",
+    "title": "The Lord of the Rings",
+    "authors": ["J. R. R. Tolkien"],
+    "firstPublishYear": 1954,
+    "description": "The epic high fantasy novel by J. R. R. Tolkien.",
+    "subjects": ["Fantasy fiction", "Middle Earth (Imaginary place)"]
+  }
+]

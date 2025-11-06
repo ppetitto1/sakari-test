@@ -1,0 +1,33 @@
+{
+  "searchResponse": {
+    "numFound": 2,
+    "start": 0,
+    "docs": [
+      {
+        "key": "/works/OL82563W",
+        "title": "The Hobbit",
+        "author_name": ["J. R. R. Tolkien"],
+        "first_publish_year": 1937
+      },
+      {
+        "key": "/works/OL263319W",
+        "title": "The Lord of the Rings",
+        "author_name": ["J. R. R. Tolkien"],
+        "first_publish_year": 1954
+      }
+    ]
+  },
+  "workDetailsResponse": {
+    "title": "The Hobbit",
+    "description": {
+      "type": "/type/text",
+      "value": "Bilbo Baggins, a respectable, well-to-do hobbit, lives comfortably in his hobbit-hole until the day the wandering wizard Gandalf chooses him to take part in an adventure."
+    },
+    "subjects": ["Fantasy fiction", "Hobbits (Fictitious characters)"],
+    "authors": [
+      {
+        "name": "J. R. R. Tolkien"
+      }
+    ]
+  }
+}
